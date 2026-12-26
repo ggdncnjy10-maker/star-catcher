@@ -3,9 +3,13 @@ name: Build Android APK
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -33,3 +37,18 @@ jobs:
         with:
           name: app-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Attach APK to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" app/build/outputs/apk/debug/app-debug.apk --clobber
+          else
+            gh release create "$TAG" app/build/outputs/apk/debug/app-debug.apk \
+              --title "صياد النجوم $TAG" \
+              --notes $'الإصدار الأول من لعبة **صياد النجوم (Star Catcher)** لأجهزة أندرويد.\n\n### المزايا\n- واجهة عربية كاملة (`RTL`) بألوان داكنة ونجوم مضيئة.\n- تحكم باللمس والسحب لتحريك السلة.\n- نجوم ذهبية (`+1`)، نجوم ساطعة نادرة (`+3`)، وقنابل تنهي اللعبة.\n- سرعة ومستوى يتزايدان تدريجيًا وحفظ أعلى نتيجة تلقائيًا.\n- مؤثرات صوتية خفيفة مع زر كتم/تشغيل الصوت.\n\n### التثبيت\nحمّل ملف `app-debug.apk` وثبّته على جهاز أندرويد (Android 7.0 فأحدث).' \
+              --latest
+          fi
