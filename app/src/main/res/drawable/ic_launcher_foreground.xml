@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle nebula circles -->
+    <path
+        android:fillColor="#1A2456"
+        android:pathData="M54,54m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0" />
+    <!-- Outer warm glow -->
+    <path
+        android:fillColor="#33FFD54F"
+        android:pathData="M54,50m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0" />
+    <path
+        android:fillColor="#55FFE082"
+        android:pathData="M54,50m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" />
+    <!-- Glowing golden star -->
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M54,24 L61.2,40.4 L79,42.2 L65.5,54.1 L69.4,71.6 L54,62.4 L38.6,71.6 L42.5,54.1 L29,42.2 L46.8,40.4 Z" />
+    <path
+        android:fillColor="#FFF8E1"
+        android:pathData="M54,32 L58.4,42.6 L69.8,43.8 L61.2,51.3 L63.6,62.6 L54,56.8 L44.4,62.6 L46.8,51.3 L38.2,43.8 L49.6,42.6 Z" />
+    <!-- Tiny sparkles -->
+    <path
+        android:fillColor="#80DEEA"
+        android:pathData="M28,28m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
+    <path
+        android:fillColor="#FFF59D"
+        android:pathData="M81,31m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path
+        android:fillColor="#80DEEA"
+        android:pathData="M78,76m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0" />
+    <!-- Basket silhouette -->
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M34,74 L74,74 L69,85 L39,85 Z" />
+    <path
+        android:fillColor="#FFE0B2"
+        android:pathData="M31,72 L77,72 L77,76 L31,76 Z" />
+</vector>
